@@ -1,0 +1,5 @@
+# Super pickaxe enchantment levels.
+# Warning: very high Fortune values can create huge numbers of drops and may lag the server.
+super-pickaxe:
+  fortune: 999999
+  efficiency: 999999
