@@ -3,3 +3,12 @@
 super-pickaxe:
   fortune: 999999
   efficiency: 999999
+
+# Mine chat messages. Colors use & codes.
+# {mine}    = mine name
+# {time}    = seconds left before reset
+# {seconds} = countdown number (5 to 1)
+messages:
+  warning: "{mine} &fMine will be back in &e{time} &fseconds"
+  countdown: "{mine} &e{seconds}"
+  reset: "{mine} &fMine is spawn"
