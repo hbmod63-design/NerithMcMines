@@ -6,7 +6,6 @@ import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.io.File;
@@ -134,23 +133,31 @@ public final class MineManager {
                 fill(mine);
                 mine.setNextResetAt(now + mine.getResetSeconds() * 1000L);
                 mine.setLastAnnounced(-1);
-                Bukkit.broadcastMessage(Text.color(mine.getDisplayName() + " &r&afmine is open again!"));
+                broadcast("reset", "{mine} &fMine is spawn", mine, 0);
                 continue;
             }
 
             if (remaining == mine.getLastAnnounced()) continue;
 
             if (remaining == 10) {
-                Bukkit.broadcastMessage(Text.color(mine.getDisplayName() + " &fmine will be back in &e10 &fseconds"));
+                broadcast("warning", "{mine} &fMine will be back in &e{time} &fseconds", mine, remaining);
             } else if (remaining <= 5) {
-                for (Player player : Bukkit.getOnlinePlayers()) {
-                    player.sendTitle(Text.color("&e" + remaining), Text.color(mine.getDisplayName()), 0, 25, 5);
-                }
+                broadcast("countdown", "{mine} &e{seconds}", mine, remaining);
             } else {
                 continue;
             }
             mine.setLastAnnounced(remaining);
         }
+    }
+
+    /** Sends a chat message from config.yml (messages.<key>) with placeholders replaced. */
+    private void broadcast(String key, String fallback, Mine mine, long seconds) {
+        String template = plugin.getConfig().getString("messages." + key, fallback);
+        String text = template
+                .replace("{mine}", mine.getDisplayName())
+                .replace("{time}", String.valueOf(seconds))
+                .replace("{seconds}", String.valueOf(seconds));
+        Bukkit.broadcastMessage(Text.color(text));
     }
 
     // ---------- Persistence ----------
