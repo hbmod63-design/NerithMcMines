@@ -1,0 +1,32 @@
+name: NerithMcMines
+version: 1.0.0
+main: com.nerith.mcmines.NerithMcMines
+api-version: '1.21'
+author: Nerith
+description: Auto-resetting mines with a 3x3 super pickaxe
+
+commands:
+  minewand:
+    description: Give the mine selection wand
+    usage: /minewand
+    permission: nerith.mines.admin
+  mine:
+    description: Create, remove, list or reset mines
+    usage: /mine <create|remove|list|reset> [name]
+    permission: nerith.mines.admin
+  minetime:
+    description: Set the reset timer of a mine
+    usage: /minetime <mine name> <time>
+    permission: nerith.mines.admin
+  mineblock:
+    description: Set the blocks of a mine
+    usage: /mineblock <mine name> <Block1,Block2:weight>
+    permission: nerith.mines.admin
+  superpic:
+    description: Turn the pickaxe in your hand into the Nerith super pickaxe
+    usage: /superpic
+
+permissions:
+  nerith.mines.admin:
+    description: Manage mines
+    default: op
